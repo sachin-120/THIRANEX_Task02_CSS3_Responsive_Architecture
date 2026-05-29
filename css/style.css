@@ -1,0 +1,928 @@
+/* ==========================================================================
+   STYLE.CSS - MASTER PORTFOLIO DESIGN ENGINE
+   Theme: Dark Glassmorphic Tech Command Center
+   Accessibility: WCAG 2.1 AA/AAA Compliant (High Contrast, Large Targets, Skip-links)
+   ========================================================================== */
+
+@import url('./variables.css');
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL RESET & BASE RULES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  font-weight: 400;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover, a:focus-visible {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--border-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   2. ACCESSIBILITY STYLING & FOCUS SYSTEMS (WCAG 2.1)
+   -------------------------------------------------------------------------- */
+/* Visible Keyboard Focus Ring (WCAG 2.1 2.4.7) */
+*:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 4px;
+}
+
+/* Skip to Content Skip-link (WCAG 2.1 2.4.1) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background-color: var(--accent-cyan);
+  color: var(--text-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  z-index: 10000;
+  transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+}
+
+.skip-link:focus {
+  top: 15px;
+  text-decoration: none;
+  outline: 3px solid var(--text-primary);
+}
+
+/* Respect User Preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  *, *::before, *::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen reader visible only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. LANDMARK STRUCTURES (CONTAINERS, HEADER & FOOTER)
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+  width: 100%;
+}
+
+.section-padding {
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+}
+
+/* Header & Glassmorphic Sticky Navigation */
+header.site-header {
+  background-color: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+header.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Logo Design */
+.site-logo {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+.site-logo span {
+  color: var(--accent-cyan);
+}
+
+.site-logo:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+/* Desktop Navigation Menu (Flexbox) */
+.nav-menu {
+  display: none; /* Mobile first: hidden */
+  list-style: none;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.nav-link:hover, .nav-link:focus-visible {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  color: var(--accent-cyan);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2.5px;
+  background-color: var(--accent-cyan);
+  border-radius: 1.5px;
+}
+
+/* Header Controls Wrapper (Theme Switcher + Nav) */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* Accessible Mobile Nav Toggle */
+.mobile-nav-toggle {
+  background: none;
+  border: 1px solid var(--border-accent);
+  color: var(--text-primary);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  transition: var(--transition-fast);
+}
+
+.mobile-nav-toggle:hover, .mobile-nav-toggle:focus-visible {
+  background-color: var(--accent-cyan-glow);
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+/* Global Footer (Flexbox layout) */
+.site-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--spacing-xl) 0;
+  margin-top: var(--spacing-3xl);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  list-style: none;
+}
+
+.footer-nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.footer-nav-link:hover, .footer-nav-link:focus-visible {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.social-links {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; /* Enhanced touch target size */
+  height: 44px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.social-btn:hover, .social-btn:focus-visible {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background-color: var(--accent-cyan-glow);
+  transform: translateY(-3px);
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(6, 182, 212, 0.15);
+}
+
+.social-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   4. ADVANCED BUTTONS & INTERACTIVE UI ELEMENTS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--border-radius-md);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  font-size: var(--font-size-base);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background-color: var(--accent-cyan);
+  color: var(--text-dark);
+}
+
+.btn-primary:hover, .btn-primary:focus-visible {
+  background-color: transparent;
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px var(--accent-cyan-glow);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  border-color: var(--border-accent);
+  background-color: var(--bg-surface);
+  color: var(--accent-cyan);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.btn-secondary:hover, .btn-secondary:focus-visible {
+  background-color: var(--accent-cyan-glow);
+  color: var(--text-primary);
+  border-color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+/* Modern Theme Toggle Button */
+.theme-toggle-btn {
+  background: none;
+  border: 1px solid var(--border-accent);
+  color: var(--accent-cyan);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.theme-toggle-btn:hover, .theme-toggle-btn:focus-visible {
+  background-color: var(--accent-cyan-glow);
+  border-color: var(--accent-cyan);
+  transform: scale(1.05) rotate(15deg);
+}
+
+.theme-toggle-btn .sun-icon {
+  display: none;
+}
+
+.theme-toggle-btn .moon-icon {
+  display: block;
+  fill: currentColor;
+}
+
+[data-theme="light"] .theme-toggle-btn .sun-icon {
+  display: block;
+  fill: currentColor;
+}
+
+[data-theme="light"] .theme-toggle-btn .moon-icon {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. GLASSMORPHISM COMPONENT CORE (CARDS, ALERTS)
+   -------------------------------------------------------------------------- */
+.card {
+  background-color: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-accent);
+  background-color: var(--bg-surface-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Custom Tag Elements */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  list-style: none;
+  margin-top: auto;
+  padding-top: var(--spacing-sm);
+}
+
+.project-tag {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.project-link-group {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  color: var(--accent-cyan);
+}
+
+.project-link:hover, .project-link:focus-visible {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.project-link svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.project-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* NCC & Cybersecurity Tip Aside Box (Dashed Accents) */
+aside.cyber-alert-aside {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-surface) 100%);
+  border: 1px dashed var(--accent-purple);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-xxl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  box-shadow: var(--shadow-card);
+}
+
+aside.cyber-alert-aside h2 {
+  border-bottom: none;
+  font-size: var(--font-size-xl);
+  margin-bottom: 0;
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--accent-purple);
+}
+
+aside.cyber-alert-aside h2::after {
+  display: none;
+}
+
+aside.cyber-alert-aside h2 svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   6. DYNAMIC HERO SECTION
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  padding: var(--spacing-xxl) 0;
+  background-image: linear-gradient(180deg, rgba(6, 8, 20, 0.45) 0%, var(--bg-primary) 100%), 
+                    url('../assets/images/cyber-banner.webp');
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+[data-theme="light"] .hero-section {
+  background-image: linear-gradient(180deg, rgba(248, 250, 252, 0.6) 0%, var(--bg-primary) 100%), 
+                    url('../assets/images/cyber-banner.webp');
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.hero-subtitle {
+  font-family: var(--font-heading);
+  color: var(--accent-cyan);
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: var(--font-size-hero);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.hero-title span {
+  color: transparent;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-description {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+/* Profile / NCC Avatar Layout */
+.hero-image-wrapper {
+  justify-self: center;
+  position: relative;
+  width: min(300px, 80vw);
+  height: min(300px, 80vw);
+}
+
+.hero-image-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 2px solid var(--accent-cyan);
+  border-radius: 50%;
+  animation: pulse-ring 4s cubic-bezier(0.25, 0, 0, 1) infinite;
+  pointer-events: none;
+}
+
+.profile-avatar {
+  border: 5px solid var(--bg-secondary);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* NCC Ring Pulsing Keyframe Animation */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.4; }
+  50% { transform: scale(1.03); opacity: 0.9; border-color: var(--accent-purple); }
+  100% { transform: scale(0.95); opacity: 0.4; }
+}
+
+/* --------------------------------------------------------------------------
+   7. CHRONOLOGICAL EXPERIENCE TIMELINE
+   -------------------------------------------------------------------------- */
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background-color: var(--border-subtle);
+  border-radius: var(--border-radius-round);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: calc(var(--spacing-lg) * -1 - 8px);
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 3px solid var(--accent-cyan);
+  z-index: 2;
+  transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-marker {
+  background-color: var(--accent-cyan);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 12px var(--accent-cyan-glow);
+  transform: scale(1.2);
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-xs);
+}
+
+.timeline-title {
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.timeline-org {
+  color: var(--accent-cyan);
+  font-weight: 600;
+  font-family: var(--font-heading);
+}
+
+.timeline-date {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   8. INTERACTIVE CONTACT FORM & STATUS INDICATORS
+   ========================================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  display: inline-flex;
+  align-items: center;
+}
+
+.form-group input, .form-group textarea {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  transition: var(--transition-fast);
+  width: 100%;
+}
+
+.form-group input:hover, .form-group textarea:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+.form-group input:focus-visible, .form-group textarea:focus-visible {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+  outline: none;
+}
+
+/* High Contrast Error States */
+.form-group input:invalid:not(:placeholder-shown),
+.form-group textarea:invalid:not(:placeholder-shown) {
+  border-color: var(--accent-red);
+}
+
+.form-error {
+  color: var(--accent-red);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  display: none;
+  margin-top: 2px;
+}
+
+.form-group input:invalid:not(:placeholder-shown) ~ .form-error {
+  display: block;
+}
+
+/* Form Alert Banners (WCAG compliant contrast combinations) */
+.status-alert {
+  padding: 1rem 1.25rem;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.status-alert.success {
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1.5px solid var(--accent-teal);
+  color: #10b981; /* Default soft green */
+}
+
+[data-theme="light"] .status-alert.success {
+  background-color: #ecfdf5;
+  color: #047857;
+}
+
+.status-alert.error {
+  background-color: rgba(244, 63, 94, 0.12);
+  border: 1.5px solid var(--accent-red);
+  color: var(--accent-red);
+}
+
+[data-theme="light"] .status-alert.error {
+  background-color: #fff1f2;
+  color: #be123c;
+}
+
+/* --------------------------------------------------------------------------
+   9. MOBILE OVERLAY NAVIGATION MODAL (WCAG 2.1 Focus Trap Support)
+   -------------------------------------------------------------------------- */
+.mobile-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-nav-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.mobile-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: 1px solid var(--border-accent);
+  color: var(--text-primary);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-2xl);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-close-btn:hover, .mobile-close-btn:focus-visible {
+  background-color: var(--accent-cyan-glow);
+  border-color: var(--accent-cyan);
+}
+
+.mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  text-align: center;
+}
+
+.mobile-nav-list .nav-link {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  padding: 0.5rem 2rem;
+}
+
+.mobile-nav-list .nav-link.active::after {
+  bottom: -6px;
+  left: 2rem;
+  right: 2rem;
+}

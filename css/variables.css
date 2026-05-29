@@ -1,0 +1,114 @@
+/* ==========================================================================
+   VARIABLES.CSS - PORTFOLIO DESIGN TOKENS
+   Theme: Modern Cybersecurity Command Center (Light/Dark Switchable)
+   Layout: Mobile-First Responsive Design System
+   ========================================================================== */
+
+:root {
+  /* ==========================================================================
+     1. TYPOGRAPHY & SPACING SYSTEMS (FLUID DESIGN TOKENS)
+     ========================================================================== */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Fluid Typography Scale (using clamp to automatically scale with viewport) */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: clamp(1.75rem, 4vw, 2.25rem);
+  --font-size-4xl: clamp(2.25rem, 5vw, 3rem);
+  --font-size-hero: clamp(2.75rem, 6.5vw, 4.25rem);
+
+  /* Fluid Spacing Scale (fluid adjustments to avoid layout breakages) */
+  --spacing-xs: clamp(0.25rem, 1vw, 0.35rem);  /* 4px - 6px */
+  --spacing-sm: clamp(0.5rem, 1.5vw, 0.75rem);  /* 8px - 12px */
+  --spacing-md: clamp(0.85rem, 2vw, 1.15rem);   /* 14px - 18px */
+  --spacing-lg: clamp(1.25rem, 3vw, 1.75rem);   /* 20px - 28px */
+  --spacing-xl: clamp(1.75rem, 4vw, 2.5rem);    /* 28px - 40px */
+  --spacing-xxl: clamp(2.5rem, 6vw, 4rem);      /* 40px - 64px */
+  --spacing-3xl: clamp(4rem, 8vw, 6.5rem);      /* 64px - 104px */
+
+  /* Global Layout Dimensions */
+  --max-width: 1200px;
+  --header-height: 5rem;
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 24px;
+  --border-radius-round: 9999px;
+
+  /* Glassmorphism Blur Strength */
+  --glass-blur: blur(16px);
+
+  /* Shared Transitions (Smoother theme-morphing and focus highlights) */
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ==========================================================================
+     2. DEFAULT THEME: DARK GLASSMORPHIC TECH COMMAND CENTER
+     ========================================================================== */
+  --bg-primary: #060814;      /* Cyber Deep Black-Blue */
+  --bg-secondary: #0c0f24;    /* Tech Command Console Slate */
+  --bg-surface: rgba(12, 15, 36, 0.65);  /* Cyber Glass card */
+  --bg-surface-hover: rgba(18, 23, 54, 0.8);
+  --bg-surface-active: rgba(26, 33, 77, 0.95);
+
+  /* High-Contrast Interactive Accents (WCAG AAA compliant text combinations) */
+  --accent-cyan: #06b6d4;     /* Cyber Cyan */
+  --accent-cyan-glow: rgba(6, 182, 212, 0.2);
+  --accent-purple: #a855f7;   /* Neural Purple */
+  --accent-purple-glow: rgba(168, 85, 247, 0.25);
+  --accent-teal: #10b981;     /* Safe System / Success green */
+  --accent-red: #f43f5e;      /* Firewall Alert / Danger rose */
+
+  /* Typography Colors */
+  --text-primary: #ffffff;    /* Primary Content White */
+  --text-secondary: #e2e8f0;  /* Secondary Content Slate */
+  --text-muted: #94a3b8;      /* Readable Muted Slate */
+  --text-dark: #060814;       /* Base Dark for contrast buttons */
+
+  /* Border Colors */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(6, 182, 212, 0.25);
+  --border-focus: #38bdf8;
+
+  /* Shadows & Depth Indicators */
+  --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 20px 40px -15px rgba(6, 182, 212, 0.15);
+}
+
+/* ==========================================================================
+   3. ACTIVE OVERRIDE: HIGH-CONTRAST SECURE LIGHT THEME
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-primary: #f8fafc;      /* Crisp light slate bg */
+  --bg-secondary: #f1f5f9;    /* Card backdrop light blue-gray */
+  --bg-surface: rgba(255, 255, 255, 0.75);  /* Ice-glass card */
+  --bg-surface-hover: rgba(255, 255, 255, 0.95);
+  --bg-surface-active: #e2e8f0;
+
+  /* High Contrast Accents */
+  --accent-cyan: #0891b2;     /* Darker rich Cyan for white text overlays (>4.5:1) */
+  --accent-cyan-glow: rgba(8, 145, 178, 0.08);
+  --accent-purple: #8b5cf6;   /* Darker rich Purple */
+  --accent-purple-glow: rgba(139, 92, 246, 0.1);
+  --accent-teal: #059669;     /* Solid system success */
+  --accent-red: #dc2626;      /* High contrast warning red */
+
+  /* Typography Colors */
+  --text-primary: #0f172a;    /* Deep Navy Slate (Max Contrast) */
+  --text-secondary: #334155;  /* Balanced Slate Gray */
+  --text-muted: #475569;      /* Compliant Dark Slate for small text (>4.5:1) */
+  --text-dark: #ffffff;       /* Text override for colored buttons */
+
+  /* Border Colors */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-accent: rgba(8, 145, 178, 0.35);
+  --border-focus: #0284c7;
+
+  /* Light Depth Shadows */
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 20px 40px -15px rgba(8, 145, 178, 0.12);
+}

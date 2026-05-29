@@ -1,0 +1,182 @@
+/* ==========================================================================
+   RESPONSIVE.CSS - MULTI-TIER BREAKPOINT SYSTEM
+   Breakpoints:
+   - Mobile: 320px - 767px (Defaults)
+   - Tablet: 768px - 1023px
+   - Desktop: 1024px - 1439px
+   - Large Screens: 1440px+
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TABLET OPTIMIZATION (min-width: 768px)
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 768px) {
+  /* Layout Grid adjustments */
+  .grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  /* Skills Grid transitions to 2 columns */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  /* Certifications Showcase (Grid) */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  /* Hero Section Alignment (2 column layout) */
+  .hero-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--spacing-xl);
+  }
+
+  .hero-content {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .hero-image-wrapper {
+    justify-self: flex-end;
+    width: 280px;
+    height: 280px;
+  }
+
+  /* Contact Section splits to 2 columns (Sidebar + Form) */
+  .contact-section {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  /* Timeline adjustments */
+  .timeline {
+    padding-left: var(--spacing-xl);
+  }
+  
+  .timeline::before {
+    left: 8px;
+  }
+
+  .timeline-marker {
+    left: calc(var(--spacing-xl) * -1 - 9px);
+  }
+  
+  .timeline-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-sm);
+  }
+
+  .timeline-date {
+    text-align: right;
+  }
+
+  /* Aside alert layout */
+  aside.cyber-alert-aside {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+  }
+
+  aside.cyber-alert-aside svg {
+    flex-shrink: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. DESKTOP OPTIMIZATION (min-width: 1024px)
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 1024px) {
+  /* Show Desktop Navigation Bar, Hide Mobile Hamburger */
+  .nav-menu {
+    display: flex;
+  }
+
+  .mobile-nav-toggle {
+    display: none;
+  }
+
+  /* Reset body scroll blocks if drawer was open when resizing */
+  body.mobile-nav-open {
+    overflow: auto;
+  }
+
+  /* Grid Layout transitions to 3 columns (Projects) */
+  .grid-layout {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  /* Certifications Grid transitions to 3 columns */
+  .certs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Hero adjustments for larger views */
+  .hero-section {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .hero-image-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+
+  /* Layout Spacers */
+  .section-padding {
+    padding-top: var(--spacing-3xl);
+    padding-bottom: var(--spacing-3xl);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. LARGE SCREEN OPTIMIZATION (min-width: 1440px)
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 1440px) {
+  /* Fluid system enhancements for ultra-wide screen visual balance */
+  :root {
+    --max-width: 1360px;
+    --header-height: 5.5rem;
+  }
+
+  /* Enhanced grid layouts */
+  .grid-layout {
+    gap: var(--spacing-xl);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 horizontal clusters */
+    gap: var(--spacing-xl);
+  }
+
+  .certs-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .hero-image-wrapper {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. NO HORIZONTAL SCROLL GUARANTEE (Defensive layout sizing fixes)
+   -------------------------------------------------------------------------- */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+iframe, video, img, table, pre, code {
+  max-width: 100%;
+  box-sizing: border-box;
+}
